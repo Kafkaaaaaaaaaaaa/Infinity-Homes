@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darshan Heights | Luxury Urban Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #050507;
+    --bg-surface: rgba(20, 20, 25, 0.6);
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.2);
+    --border-thin: rgba(255, 255, 255, 0.08);
+    --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 { 
+    font-family: 'Playfair Display', serif; 
+    font-weight: 400; 
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: var(--transition);
+    transition-duration: 1s;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HERO PARALLAX ── */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8%;
+    position: relative;
+    background: 
+      linear-gradient(180deg, rgba(5,5,7,0.3) 0%, rgba(5,5,7,0.95) 100%),
+      linear-gradient(90deg, rgba(5,5,7,0.8) 0%, rgba(5,5,7,0.2) 100%),
+      url('1000188457.jpg') center/cover no-repeat fixed;
+  }
+
+  .developer-tag {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .developer-tag::before {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-size: clamp(60px, 10vw, 120px);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title span { color: var(--gold); font-style: italic; }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    max-width: 500px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 50px;
+  }
+
+  .btn-primary {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    background: transparent;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 20px 40px;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: -1;
+  }
+  .btn-primary:hover { color: #000; }
+  .btn-primary:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ── GLASS STATS BAR ── */
+  .stats-wrapper {
+    position: relative;
+    margin-top: -80px;
+    padding: 0 8%;
+    z-index: 10;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--bg-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-thin);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+
+  .stat-item { 
+    flex: 1; 
+    min-width: 200px; 
+    padding: 40px 50px;
+    border-right: 1px solid var(--border-thin);
+  }
+  .stat-item:last-child { border-right: none; }
+  
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold); margin-bottom: 10px; line-height: 1; }
+  .stat-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-secondary); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 150px 8%; max-width: 1600px; margin: 0 auto; }
+  .section-header { margin-bottom: 80px; max-width: 700px; }
+  .section-title { font-size: clamp(40px, 6vw, 64px); margin-bottom: 24px; color: #fff; line-height: 1.1; }
+  .section-subtitle { color: var(--gold); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 20px; display: flex; align-items: center; gap: 15px;}
+  .section-subtitle::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+
+  /* ── PREMIUM FLATS ── */
+  .residence-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .res-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-thin);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .res-card::after {
+    content: ''; position: absolute; inset: 0;
+    box-shadow: inset 0 0 0 1px var(--gold);
+    opacity: 0; transition: var(--transition);
+  }
+  .res-card:hover { transform: translateY(-5px); background: rgba(30, 30, 35, 0.8); }
+  .res-card:hover::after { opacity: 0.3; }
+
+  .res-info { flex: 1; min-width: 300px; max-width: 500px; }
+  .res-title { font-size: 42px; color: #fff; margin-bottom: 20px; }
+  .res-desc { font-size: 15px; color: var(--text-secondary); margin-bottom: 0; line-height: 1.8; }
+  
+  .res-specs {
+    flex: 1;
+    min-width: 300px;
+    list-style: none;
+    padding: 30px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border-thin);
+  }
+  .res-specs li {
+    font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 15px;
+  }
+  .res-specs li:last-child { margin-bottom: 0; }
+  .res-specs li span { color: var(--gold); font-size: 18px; line-height: 1; }
+
+  /* ── LUXURY AMENITIES ── */
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 60px 40px;
+  }
+
+  .amenity-item {
+    padding-left: 20px;
+    border-left: 1px solid var(--border-thin);
+    transition: var(--transition);
+  }
+  .amenity-item:hover { border-color: var(--gold); padding-left: 30px; }
+  .amenity-title { font-size: 22px; color: #fff; margin-bottom: 15px; }
+  .amenity-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+
+  /* ── LOCATION ── */
+  .location-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 80px;
+  }
+  .location-content { flex: 1; min-width: 300px; }
+  
+  .loc-list { list-style: none; margin-top: 50px; }
+  .loc-list li { 
+    display: flex; justify-content: space-between; 
+    border-bottom: 1px solid var(--border-thin); 
+    padding: 24px 0; font-size: 15px; transition: var(--transition);
+  }
+  .loc-list li:hover { padding-left: 20px; padding-right: 20px; background: rgba(255,255,255,0.02); color: #fff; }
+  .loc-time { color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    text-align: center;
+    padding: 150px 8%;
+    background: linear-gradient(0deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+    border-top: 1px solid var(--border-thin);
+  }
+
+  /* ── WHATSAPP FLOATER ── */
+  .wa-float {
+    position: fixed; bottom: 40px; right: 40px;
+    width: 65px; height: 65px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    z-index: 1000; transition: var(--transition);
+  }
+  .wa-float:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 20px 50px rgba(37, 211, 102, 0.4); }
+  .wa-float svg { width: 32px; height: 32px; fill: white; }
+
+  @media (max-width: 900px) {
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border-thin); padding: 30px; }
+    .stat-item:last-child { border-bottom: none; }
+    .res-card { padding: 40px 20px; }
+    .wa-float { bottom: 20px; right: 20px; width: 55px; height: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div style="max-width: 1400px; width: 100%; margin: 0 auto; position: relative; z-index: 2;">
+    <span class="developer-tag reveal">Infinity Homes</span>
+    <h1 class="hero-title reveal" style="transition-delay: 0.1s;">Darshan<br><span>Heights.</span></h1>
+    <p class="hero-sub reveal" style="transition-delay: 0.2s;">Elevating the standard of urban housing in Bhiwandi. Intelligently designed 1, 2, and 3 BHK residences for those who demand excellence.</p>
+    
+    <div class="reveal" style="transition-delay: 0.3s;">
+      <a href="https://wa.me/919284016706?text=Hello,%20I%20would%20like%20to%20schedule%20a%20site%20visit%20for%20Darshan%20Heights." target="_blank" class="btn-primary">
+        Enquire Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-wrapper reveal">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val">1, 2 & 3 BHK</div>
+      <div class="stat-label">Configuration</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">R.C.C.</div>
+      <div class="stat-label">Structure</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">5 Min</div>
+      <div class="stat-label">To Metro Station</div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="residences">
+  <div class="section-header reveal">
+    <span class="section-subtitle">Urban Living Spaces</span>
+    <h2 class="section-title">Masterfully Crafted Spaces</h2>
+    <p style="color: var(--text-secondary); font-size: 18px;">Conceptualized to maximize space, ventilation, and natural light, setting a new benchmark for flats in the city.</p>
+  </div>
+
+  <div class="residence-grid">
+    <div class="res-card reveal">
+      <div class="res-info">
+        <h3 class="res-title">1 BHK Flat</h3>
+        <p class="res-desc">A highly efficient layout perfect for modern professionals and small families seeking uncompromising quality and smart design.</p>
+      </div>
+      <ul class="res-specs">
+        <li><span>✦</span> Spartex flooring (24"x24") in all rooms</li>
+        <li><span>✦</span> Marble kitchen platform with SS sink</li>
+        <li><span>✦</span> Premium flush doors & aluminum sliding windows</li>
+      </ul>
+    </div>
+
+    <div class="res-card reveal">
+      <div class="res-info">
+        <h3 class="res-title">2 BHK Flat</h3>
+        <p class="res-desc">Spacious living areas designed to comfortably accommodate the growing needs of your urban family with elegance.</p>
+      </div>
+      <ul class="res-specs">
+        <li><span>✦</span> Concealed electrical & ISI plumbing fittings</li>
+        <li><span>✦</span> Interior emulsion paint & external weather coat</li>
+        <li><span>✦</span> Elegant black granite door & window frames</li>
+      </ul>
+    </div>
+
+    <div class="res-card reveal">
+      <div class="res-info">
+        <h3 class="res-title">3 BHK Flat</h3>
+        <p class="res-desc">Premium expansive flats offering maximum privacy, elite finishes, and unparalleled comfort for those who want it all.</p>
+      </div>
+      <ul class="res-specs">
+        <li><span>✦</span> Main door crafted with solid teak wood frame</li>
+        <li><span>✦</span> Full glazed tiles in all bathrooms and kitchen</li>
+        <li><span>✦</span> Dedicated loft slab storage spaces provided</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="amenities">
+  <div class="section-header reveal">
+    <span class="section-subtitle">Project Facilities</span>
+    <h2 class="section-title">Beyond the Standard</h2>
+  </div>
+
+  <div class="amenities-grid">
+    <div class="amenity-item reveal">
+      <h3 class="amenity-title">Smart Security</h3>
+      <p class="amenity-desc">Experience absolute peace of mind with 24x7 CCTV surveillance across the premises and dedicated video doorbells for every single home.</p>
+    </div>
+    
+    <div class="amenity-item reveal" style="transition-delay: 0.1s;">
+      <h3 class="amenity-title">Stack Car Parking</h3>
+      <p class="amenity-desc">State-of-the-art, space-efficient stack parking systems ensuring secure and organized vehicle storage for all residents.</p>
+    </div>
+
+    <div class="amenity-item reveal" style="transition-delay: 0.2s;">
+      <h3 class="amenity-title">Eco-Forward Systems</h3>
+      <p class="amenity-desc">Built for the future with energy-saving solar water heating systems and a complete, sustainable rainwater harvesting setup.</p>
+    </div>
+
+    <div class="amenity-item reveal" style="transition-delay: 0.3s;">
+      <h3 class="amenity-title">Premium Infrastructure</h3>
+      <p class="amenity-desc">Featuring high-speed lift facilities, a dedicated society office room, 24-hour boring water, and a fully paved compound with precise drainage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="location-wrap">
+    <div class="location-content reveal">
+      <span class="section-subtitle">Connectivity</span>
+      <h2 class="section-title">The Center of Everything</h2>
+      <p style="color: var(--text-secondary); font-size: 18px;">Site: S.No. 155, Temghar, Near Maharaja Agarsena Bhavan, Kalyan Road, Bhiwandi. Perfectly positioned for effortless city living.</p>
+      
+      <ul class="loc-list">
+        <li><span>Swayam Siddhi College</span> <span class="loc-time">2 Mins</span></li>
+        <li><span>Metro Line 5 Station</span> <span class="loc-time">5 Mins</span></li>
+        <li><span>Sai Baba Mandir</span> <span class="loc-time">5 Mins</span></li>
+        <li><span>Hospital & Super Market</span> <span class="loc-time">10 Mins</span></li>
+        <li><span>Kalyan / Bhiwandi Railway</span> <span class="loc-time">20 Mins</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta reveal">
+  <span class="section-subtitle" style="justify-content: center;">Take the Next Step</span>
+  <h2 class="section-title" style="margin-bottom: 40px;">Secure Your Future at Darshan Heights.</h2>
+  <a href="https://wa.me/919284016706?text=Hi,%20I%20am%20interested%20in%20booking%20a%20flat%20at%20Darshan%20Heights." target="_blank" class="btn-primary" style="background: var(--gold); color: #000;">
+    Connect on WhatsApp
+  </a>
+</section>
+
+<a href="https://wa.me/919284016706?text=Hi,%20I%20am%20interested%20in%20Darshan%20Heights." class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+    for (var i = 0; i < reveals.length; i++) {
+      var windowHeight = window.innerHeight;
+      var elementTop = reveals[i].getBoundingClientRect().top;
+      var elementVisible = 100;
+      if (elementTop < windowHeight - elementVisible) {
+        reveals[i].classList.add("active");
+      }
+    }
+  }
+  window.addEventListener("scroll", reveal);
+  reveal(); // Trigger on load
+</script>
+
+</body>
+</html>
